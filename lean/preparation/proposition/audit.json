@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a one-point ground set two singleton families consisting only of the empty set realize equality.",
+      "clause": "source-result",
+      "conclusion": "The sum bound and the conditional existence of a pair whose union misses one point are both encoded.",
+      "definitions": "Cross-union excludes full coverage, and a pair union of cardinality n minus one has exactly one missing point.",
+      "dependencies": "Complementation on the finite powerset gives the sum bound. The existential conclusion keeps its original pair witnesses.",
+      "hypotheses": "There is at least one ground point, which is also forced by nonempty families under cross-union.",
+      "nonvacuity": "Two copies of the powerset excluding a designated point attain equality at every positive size.",
+      "quantifiers": "Both families are nonempty and the union condition tests every pair with one member from each family.",
+      "scope_and_credit": "Observation two dot six states these assertions and uses them in the proof of Proposition two dot five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49fd78abe58146f629fbc6c53af0e935170e3ddf5fed345010be70db9b9a5839",
+  "repository": "lean4human/L4H-20261215-013600-8DC4-CrossUnionSumBound",
+  "reviewer_operation": "site-review-RHVp63AkKljtGN3tLarygNtsB8KXFFnBn2Jedqb-eMA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete claim at Section 2, Observation 2.6, page 3 against the frozen source and its definitions. The same pair of families appears in both the cardinality comparison and its equality consequence.",
+  "source_digest": "7c5762ecd958f1309f338bf4b8c48f72ab83f2f5757099e93517acea65b4aa8c",
+  "target_id": "proposition"
+}

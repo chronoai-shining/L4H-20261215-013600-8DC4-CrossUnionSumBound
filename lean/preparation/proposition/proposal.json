@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Observation 2.6 . Suppose that $\\varnothing\\neq\\mathcal{G},\\mathcal{H}\\subset 2^{X}$ are cross-union. Then $|\\mathcal{G}|+|\\mathcal{H}|\\leq 2^{|X|}.$ (2.2) Moreover, in the case of equality there exist $G\\in\\mathcal{G}$ and $H\\in\\mathcal{H}$ with $|G\\cup H|=|X|-1$ .",
+      "id": "source-result",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ F G : Family n, F.Nonempty → G.Nonempty →\n    (∀ A ∈ F, ∀ B ∈ G, A ∪ B ≠ Finset.univ) →\n    F.card + G.card ≤ 2 ^ n ∧\n      (F.card + G.card = 2 ^ n →\n        ∃ A ∈ F, ∃ B ∈ G, (A ∪ B).card + 1 = n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a0ae60b2a468f6e2e97ee36a916e78808219f449",
+  "reading": {
+    "en": {
+      "contribution": "Frankl and Wang recall the cross-union observation. The complement image of the second family is disjoint from the first. At equality the two parts partition the Boolean cube, and an edge between them supplies a union missing one point.",
+      "credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+      "motivation": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently.",
+      "statement": "Nonempty cross-union families have total size at most $2^n$. At equality some pair of members, one from each family, has a union of size $n-1$.",
+      "title": "A sum bound and equality consequence for cross-union families"
+    },
+    "zh": {
+      "contribution": "Frankl 和 Wang 复述了跨族并集观察。第二个集合族的补集像与第一个集合族不交。等号成立时两部分划分布尔立方体，跨越两部分的一条边给出仅遗漏一点的并集。",
+      "credit": "Peter Frankl 与 Jian Wang 在所引固定版本给出此结果或其应用。",
+      "motivation": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。",
+      "statement": "两个非空交叉并集族的大小之和至多为 $2^n$。若取等，则存在分别来自两族的一对成员，其并集大小为 $n-1$。",
+      "title": "交叉并集族的大小和界及等号推论"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DC4-CrossUnionSumBound",
+  "review_scope": {
+    "boundary_cases": "The cross-union premise rules out full union for every cross pair. The additive one in the conclusion expresses the missing point.",
+    "correspondence": {
+      "conclusion": "The cross-union premise rules out full union for every cross pair. The additive one in the conclusion expresses the missing point.",
+      "correspondence": "The cross-union premise rules out full union for every cross pair. The additive one in the conclusion expresses the missing point.",
+      "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+      "hypotheses": "The cross-union premise rules out full union for every cross pair. The additive one in the conclusion expresses the missing point.",
+      "reviewer": "site-review-RHVp63AkKljtGN3tLarygNtsB8KXFFnBn2Jedqb-eMA",
+      "scope": "Section 2, Observation 2.6, page 3",
+      "source_statement": "The cross-union premise rules out full union for every cross pair. The additive one in the conclusion expresses the missing point."
+    },
+    "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+    "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+    "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+    "preparer": "site-publication-a0ae60b2a468f6e2e97ee36a916e78808219f449",
+    "reviewer": "site-review-RHVp63AkKljtGN3tLarygNtsB8KXFFnBn2Jedqb-eMA",
+    "source_sha256": "7c5762ecd958f1309f338bf4b8c48f72ab83f2f5757099e93517acea65b4aa8c",
+    "target_digest": "f26ac6b57df8385c01cc21f1a77a18c34dd5716f07cd58723d4c9bf4ac901ed1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Frankl",
+      "Jian Wang"
+    ],
+    "locator": "Section 2, Observation 2.6, page 3",
+    "path": "README.md",
+    "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+    "revision": "a0ae60b2a468f6e2e97ee36a916e78808219f449",
+    "sha256": "7c5762ecd958f1309f338bf4b8c48f72ab83f2f5757099e93517acea65b4aa8c"
+  },
+  "source_digest": "7c5762ecd958f1309f338bf4b8c48f72ab83f2f5757099e93517acea65b4aa8c",
+  "sources": {
+    "README.md": {
+      "sha256": "7c5762ecd958f1309f338bf4b8c48f72ab83f2f5757099e93517acea65b4aa8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\nabbrev Family (n : ℕ) := Finset (Finset (Fin n))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ F G : Family n, F.Nonempty → G.Nonempty →\n    (∀ A ∈ F, ∀ B ∈ G, A ∪ B ≠ Finset.univ) →\n    F.card + G.card ≤ 2 ^ n ∧\n      (F.card + G.card = 2 ^ n →\n        ∃ A ∈ F, ∃ B ∈ G, (A ∪ B).card + 1 = n)\n",
+    "state": "preparing",
+    "target_digest": "f26ac6b57df8385c01cc21f1a77a18c34dd5716f07cd58723d4c9bf4ac901ed1"
+  },
+  "target_id": "proposition"
+}
